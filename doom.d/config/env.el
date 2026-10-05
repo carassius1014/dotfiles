@@ -14,3 +14,14 @@
   ;; support --dired.
   (setq insert-directory-program "gls"
         dired-use-ls-dired t))
+
+;; envrc-global-mode iterates a snapshot of `buffer-list' while envrc blocks on
+;; direnv; a buffer killed meanwhile aborts the sweep with "Selecting deleted
+;; buffer". Retry once: the second pass sees a fresh list and cached results.
+(defadvice! +direnv--retry-on-deleted-buffer-a (fn &rest args)
+  :around #'envrc-global-mode
+  (condition-case err
+      (apply fn args)
+    (error (if (equal (cadr err) "Selecting deleted buffer")
+               (apply fn args)
+             (signal (car err) (cdr err))))))
