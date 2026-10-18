@@ -32,8 +32,11 @@ heitor.rebuild:
 heitor.rebuild.force:
 	@make host=heitor nixos.rebuild.force
 
+hawkwood.rebuild:
+	nix run nixpkgs#nixos-rebuild -- switch --flake .#hawkwood --target-host root@hawkwood
+
 miguel.rebuild:
-	darwin-rebuild switch --flake .
+	darwin-rebuild switch --flake .#GTPC26001
 	rm -f ./result
 
 format:

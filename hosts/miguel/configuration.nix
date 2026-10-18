@@ -59,6 +59,9 @@ in
 
   ids.gids.nixbld = 350;
 
+  # aarch64-linux VM for building hawkwood
+  nix.linux-builder.enable = true;
+
   system.primaryUser = gctx.me.name;
 
   # Used for backwards compatibility, please read the changelog before changing.

@@ -57,6 +57,7 @@
       in
       {
         heitor = import ./hosts/heitor (inputs // { inherit pkgs system; });
+        hawkwood = import ./hosts/hawkwood inputs;
       };
 
     darwinConfigurations =
@@ -93,7 +94,7 @@
       (inputs.codex.lib.eachSystem { inherit inputs; } (
         { pkgs, ... }:
         {
-          formatter = pkgs.nixfmt-rfc-style;
+          formatter = pkgs.nixfmt;
         }
       )).formatter;
   };
