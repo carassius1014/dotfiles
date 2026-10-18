@@ -2,7 +2,10 @@
 
 let
   inherit (pkgs) gctx;
-  sshKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKJz+v1nBLCcGPsw5glmHTvvX5YkJNQruk1yoweAjwC0 carassius1014@GTPC26001";
+  sshKeys = [
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKJz+v1nBLCcGPsw5glmHTvvX5YkJNQruk1yoweAjwC0 carassius1014@GTPC26001"
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKYhicPqB9APArptYJL6efn36l/DossyYo5+zjSJOJFt carassius1014@heitor"
+  ];
 in
 {
   imports = [ ./hardware-configuration.nix ];
@@ -39,13 +42,13 @@ in
 
   services.openssh.enable = true;
 
-  # deploy target: nixos-rebuild --target-host root@hawkwood
-  users.users.root.openssh.authorizedKeys.keys = [ sshKey ];
+  # deploy target: nixos-rebuild --target-host root@hawkwood.local
+  users.users.root.openssh.authorizedKeys.keys = sshKeys;
 
   users.users.${gctx.me.name} = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
-    openssh.authorizedKeys.keys = [ sshKey ];
+    openssh.authorizedKeys.keys = sshKeys;
   };
 
   nix.settings.experimental-features = [
