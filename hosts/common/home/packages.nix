@@ -38,7 +38,6 @@ with pkgs;
   unzip
   watchexec
   whois
-  valgrind
   yq-go
 ]
 ++ import ./packages/haskell.nix { inherit pkgs; }
