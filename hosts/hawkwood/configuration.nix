@@ -52,6 +52,51 @@ in
     pkgs.wpa_supplicant
   ];
 
+  # libcamera allocates frame buffers from dma_heap (root-only by default)
+  services.udev.extraRules = ''
+    SUBSYSTEM=="dma_heap", GROUP="video", MODE="0660"
+  '';
+
+  # http://hawkwood.local/live (WebRTC)
+  services.mediamtx = {
+    enable = true;
+    allowVideoAccess = true;
+    settings = {
+      webrtcAddress = ":80";
+      paths.live = {
+        runOnInit = toString (
+          pkgs.writeShellScript "hawkwood-live" ''
+            export GST_PLUGIN_SYSTEM_PATH_1_0=${
+              pkgs.lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" (
+                with pkgs.gst_all_1;
+                [
+                  gstreamer
+                  gst-plugins-base
+                  gst-plugins-good
+                  gst-plugins-bad
+                  gst-rtsp-server
+                  pkgs.libcamera
+                ]
+              )
+            }
+            exec ${pkgs.gst_all_1.gstreamer}/bin/gst-launch-1.0 -e \
+              libcamerasrc ! video/x-raw,width=1280,height=720,framerate=30/1,format=NV12 \
+              ! v4l2h264enc extra-controls="controls,repeat_sequence_header=1,h264_i_frame_period=30,video_bitrate=2000000" \
+              ! "video/x-h264,level=(string)4,profile=(string)constrained-baseline" \
+              ! h264parse ! queue ! rtspclientsink protocols=tcp location=rtsp://localhost:$RTSP_PORT/$MTX_PATH
+          ''
+        );
+        runOnInitRestart = true;
+      };
+    };
+  };
+  systemd.services.mediamtx.serviceConfig.AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+  networking.firewall = {
+    allowedTCPPorts = [ 80 ];
+    # WebRTC ICE
+    allowedUDPPorts = [ 8189 ];
+  };
+
   # hawkwood.local
   services.avahi = {
     enable = true;
