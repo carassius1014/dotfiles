@@ -13,4 +13,7 @@
     pciutils
     vim
   ];
+
+  # udisksctl
+  services.udisks2.enable = true;
 }

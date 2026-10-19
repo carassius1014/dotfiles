@@ -18,6 +18,11 @@
 
     nur.url = "github:nix-community/NUR";
 
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     codex.url = "github:herp-inc-hq/codex/release-25.11";
 
     # tricorder pins its own nixpkgs/haskell.nix; don't follow, or its binary cache misses.
