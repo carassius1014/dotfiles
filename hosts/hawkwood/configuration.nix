@@ -90,7 +90,13 @@ in
       };
     };
   };
-  systemd.services.mediamtx.serviceConfig.AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+  # WebRTC ICE candidates are fixed at startup, so wait for wlan0's IPv4
+  networking.dhcpcd.wait = "ipv4";
+  systemd.services.mediamtx = {
+    wants = [ "network-online.target" ];
+    after = [ "network-online.target" ];
+    serviceConfig.AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+  };
   networking.firewall = {
     allowedTCPPorts = [ 80 ];
     # WebRTC ICE
