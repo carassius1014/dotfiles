@@ -1,0 +1,5 @@
+set working-directory := '..'
+
+rebuild:
+    darwin-rebuild switch --flake .#GTPC26001
+    rm -f ./result

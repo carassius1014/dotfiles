@@ -1,4 +1,2 @@
 .direnv
 .env.local
-
-node_modules/

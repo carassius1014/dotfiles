@@ -10,7 +10,7 @@ in
 {
   imports = [ ./hardware-configuration.nix ];
 
-  nixpkgs.overlays = [ (import ../common/overlays/context.nix) ];
+  nixpkgs.overlays = [ (import ../context) ];
 
   fileSystems."/boot/firmware" = {
     device = "/dev/disk/by-label/FIRMWARE";

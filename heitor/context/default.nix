@@ -16,12 +16,12 @@ self: super: {
       in
       {
         rouen-catheral = nix-colors-lib.colorSchemeFromPicture {
-          path = ../../../wallpapers/claude-monet-rouen-cathedral-1080x1920.jpeg;
+          path = ../../wallpapers/claude-monet-rouen-cathedral-1080x1920.jpeg;
           kind = "dark";
         };
 
         water-lilies = nix-colors-lib.colorSchemeFromPicture {
-          path = ../../../wallpapers/claude-monet-water-lilies-4500x2122.jpeg;
+          path = ../../wallpapers/claude-monet-water-lilies-4500x2122.jpeg;
           kind = "light";
         };
       };

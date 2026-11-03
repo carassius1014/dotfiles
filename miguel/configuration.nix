@@ -11,7 +11,7 @@ let
   nerd-fonts-pkgs = builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 in
 {
-  imports = [ ../common/configuration/nix.nix ];
+  imports = [ ../nix ];
 
   # List packages installed in system profile. To search by name, run:
   # $ nix-env -qaP | grep wget

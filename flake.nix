@@ -25,9 +25,6 @@
 
     codex.url = "github:herp-inc-hq/codex/release-25.11";
 
-    # tricorder pins its own nixpkgs/haskell.nix; don't follow, or its binary cache misses.
-    tricorder.url = "github:tweag/tricorder";
-
     nix-colors.url = "github:misterio77/nix-colors";
 
     mac-app-util.url = "github:hraban/mac-app-util";
@@ -55,14 +52,14 @@
           inherit system;
           config.allowUnfree = true;
           overlays = [
-            (import ./hosts/common/overlays/context.nix)
+            (import ./context)
             inputs.llm-agents.overlays.shared-nixpkgs
           ];
         };
       in
       {
-        heitor = import ./hosts/heitor (inputs // { inherit pkgs system; });
-        hawkwood = import ./hosts/hawkwood inputs;
+        heitor = import ./heitor (inputs // { inherit pkgs system; });
+        hawkwood = import ./hawkwood inputs;
       };
 
     darwinConfigurations =
@@ -72,13 +69,13 @@
           inherit system;
           config.allowUnfree = true;
           overlays = [
-            (import ./hosts/common/overlays/context.nix)
+            (import ./context)
             inputs.llm-agents.overlays.shared-nixpkgs
           ];
         };
       in
       {
-        GTPC26001 = import ./hosts/miguel (
+        GTPC26001 = import ./miguel (
           inputs
           // {
             inherit pkgs system;

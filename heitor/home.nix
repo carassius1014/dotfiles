@@ -1,7 +1,6 @@
 {
   codexHmModule,
   doomEmacsHmModule,
-  tricorderHmModule,
   pkgs,
 }:
 
@@ -12,17 +11,16 @@ in
   imports = [
     codexHmModule
     doomEmacsHmModule
-    tricorderHmModule
 
-    ../common/home/codex.nix
-    ../common/home/emacs.nix
-    ../common/home/haskell.nix
-    ../common/home/programs
-    ../common/home/programs/direnv.nix
-    ../common/home/programs/git
-    ../common/home/programs/git/company.nix
+    ../codex
+    ../emacs
+    ../haskell
+    ../home-manager
+    ../direnv
+    ../git
+    ../git/company.nix
 
-    (import ../common/home/programs/zsh.nix {
+    (import ../zsh {
       inherit pkgs;
     })
 
@@ -34,10 +32,9 @@ in
     ./home/packages.nix
     ./home/rofi.nix
     ./home/sway.nix
+    ./home/tricorder.nix
     ./home/waybar
   ];
-
-  programs.tricorder.enable = true;
 
   home = {
     username = gctx.me.name;

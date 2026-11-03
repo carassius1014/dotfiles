@@ -1,0 +1,7 @@
+set working-directory := '..'
+
+rebuild:
+    NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --impure --flake .#heitor
+
+rebuild-force:
+    NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --install-bootloader --impure --flake .#heitor

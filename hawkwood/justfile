@@ -1,0 +1,4 @@
+set working-directory := '..'
+
+rebuild:
+    nix run nixpkgs#nixos-rebuild -- switch --flake .#hawkwood --target-host root@hawkwood.local

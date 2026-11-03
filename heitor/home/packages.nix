@@ -3,7 +3,7 @@
 {
   home.packages =
     let
-      commonPackages = import ../../common/home/packages.nix { inherit pkgs; };
+      commonPackages = import ../../packages { inherit pkgs; };
     in
     with pkgs;
     [

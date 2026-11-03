@@ -21,11 +21,6 @@ excludes = [
   ".env.local",
 ]
 
-[formatter.elisp]
-command = "emacs"
-options = ["elisp-autofmt-buffer", "--batch"]
-includes = ["*.el"]
-
 [formatter.nix]
 command = "nix"
 options = ["fmt"]

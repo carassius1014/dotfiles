@@ -4,7 +4,7 @@
   imports = [
     /etc/nixos/hardware-configuration.nix
 
-    ../common/configuration/nix.nix
+    ../nix
 
     ./configuration/audio.nix
     ./configuration/boot.nix

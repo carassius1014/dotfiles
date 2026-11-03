@@ -40,4 +40,4 @@ with pkgs;
   whois
   yq-go
 ]
-++ import ./packages/haskell.nix { inherit pkgs; }
+++ import ../haskell/packages.nix { inherit pkgs; }
