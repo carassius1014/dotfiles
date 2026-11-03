@@ -91,7 +91,7 @@
       (inputs.codex.lib.eachSystem { inherit inputs; } (
         { pkgs, ... }:
         {
-          devShells.default = pkgs.mkShell { buildInputs = [ ]; };
+          devShells.default = pkgs.mkShell { buildInputs = [ pkgs.just ]; };
         }
       )).devShells;
 
