@@ -1,5 +1,4 @@
 {
-  codexHmModule,
   doomEmacsHmModule,
   pkgs,
 }:
@@ -9,10 +8,8 @@ let
 in
 {
   imports = [
-    codexHmModule
     doomEmacsHmModule
 
-    ../codex
     ../emacs
     ../haskell
     ../home-manager

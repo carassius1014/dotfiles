@@ -6,7 +6,7 @@ let
 in
 {
   nix = {
-    package = pkgs.nixVersions.git;
+    package = pkgs.nixVersions.latest;
 
     settings = {
       substituters = [

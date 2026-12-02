@@ -23,7 +23,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    codex.url = "github:herp-inc-hq/codex/release-25.11";
+    codex.url = "github:herp-inc-hq/codex/release-26.05";
 
     nix-colors.url = "github:misterio77/nix-colors";
 
