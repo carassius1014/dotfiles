@@ -20,7 +20,6 @@ with pkgs;
   llm-agents.claude-code
   llm-agents.cursor-agent
   nix-prefetch-git
-  nodejs-slim
   p7zip
   poetry
   python3

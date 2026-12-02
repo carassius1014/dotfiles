@@ -9,6 +9,7 @@
     [
       adwaita-icon-theme
       libnotify
+      nodejs-slim
       simulide
       symbola
       xdg-utils
