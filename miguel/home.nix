@@ -2,7 +2,6 @@
   pkgs,
   codexHmModule,
   doomEmacsHmModule,
-  mac-app-util,
   ...
 }:
 
@@ -10,7 +9,6 @@
   imports = [
     codexHmModule
     doomEmacsHmModule
-    mac-app-util.homeManagerModules.default
     ../codex
     ../emacs
     ../haskell
@@ -21,6 +19,10 @@
     ../git/company.nix
     (import ../zsh { inherit pkgs; })
   ];
+
+  # Copy (not symlink) GUI apps into ~/Applications/Home Manager Apps so Spotlight indexes them
+  targets.darwin.linkApps.enable = false;
+  targets.darwin.copyApps.enable = true;
 
   home =
     let

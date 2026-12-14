@@ -4,7 +4,6 @@
   darwin,
   home-manager,
   codex,
-  mac-app-util,
   nix-doom-emacs-unstraightened,
   nix-homebrew,
   homebrew-cask,
@@ -19,7 +18,6 @@ darwin.lib.darwinSystem {
   specialArgs = { inherit homebrew-cask; };
   modules = [
     ./configuration.nix
-    mac-app-util.darwinModules.default
     home-manager.darwinModules.home-manager
     nix-homebrew.darwinModules.nix-homebrew
     {
@@ -32,7 +30,7 @@ darwin.lib.darwinSystem {
       home-manager.useUserPackages = true;
       home-manager.backupFileExtension = "backup";
       home-manager.users.${gctx.me.name} = import ./home.nix {
-        inherit pkgs mac-app-util;
+        inherit pkgs;
         codexHmModule = codex.homeModules.default;
         doomEmacsHmModule = nix-doom-emacs-unstraightened.homeModule;
       };

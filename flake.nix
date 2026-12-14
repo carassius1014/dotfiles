@@ -27,8 +27,6 @@
 
     nix-colors.url = "github:misterio77/nix-colors";
 
-    mac-app-util.url = "github:hraban/mac-app-util";
-
     nix-homebrew.url = "github:zhaofengli/nix-homebrew";
 
     homebrew-cask = {
@@ -84,13 +82,7 @@
           };
         in
         {
-          GTPC26001 = import ./miguel (
-            inputs
-            // {
-              inherit pkgs system;
-              mac-app-util = inputs.mac-app-util;
-            }
-          );
+          GTPC26001 = import ./miguel (inputs // { inherit pkgs system; });
         };
 
       devShells = forAllSystems (pkgs: {
