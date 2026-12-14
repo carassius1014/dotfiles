@@ -59,6 +59,16 @@ in
 
   ids.gids.nixbld = 350;
 
+  nix.settings = {
+    substituters = [ "https://herp-slum.cachix.org" ];
+    trusted-public-keys = [
+      "herp-slum.cachix.org-1:6SC4HZSxqnmi6Jyxg+Omz+8o2uz8r4sgrz+cB1hn42I="
+    ];
+  };
+  nix.extraOptions = ''
+    netrc-file = /Users/${gctx.me.name}/.netrc
+  '';
+
   # aarch64-linux VM for building hawkwood
   nix.linux-builder.enable = true;
 

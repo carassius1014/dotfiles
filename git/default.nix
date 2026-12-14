@@ -8,18 +8,14 @@ let
       exit 0
     fi
 
-    path=""
+    # credential.<url>.username (see company.nix) arrives as username=
+    account="${gctx.me.name}"
     while IFS= read -r line; do
       case "$line" in
         "") break ;;
-        path=*) path="''${line#path=}" ;;
+        username=*) account="''${line#username=}" ;;
       esac
     done
-
-    account="${gctx.me.name}"
-    case "$path" in
-      herp-inc-hq/*|carassius_herpinc/*) account="carassius_herpinc" ;;
-    esac
 
     token=$(${pkgs.gh}/bin/gh auth token --user "$account")
     printf 'username=%s\npassword=%s\n' "$account" "$token"

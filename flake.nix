@@ -44,60 +44,59 @@
     };
   };
 
-  outputs = inputs: {
-    nixosConfigurations =
-      let
-        system = "x86_64-linux";
-        pkgs = import inputs.nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-          overlays = [
-            (import ./context)
-            inputs.llm-agents.overlays.shared-nixpkgs
-          ];
-        };
-      in
-      {
-        heitor = import ./heitor (inputs // { inherit pkgs system; });
-        hawkwood = import ./hawkwood inputs;
-      };
-
-    darwinConfigurations =
-      let
-        system = "aarch64-darwin";
-        pkgs = import inputs.nixpkgs {
-          inherit system;
-          config.allowUnfree = true;
-          overlays = [
-            (import ./context)
-            inputs.llm-agents.overlays.shared-nixpkgs
-          ];
-        };
-      in
-      {
-        GTPC26001 = import ./miguel (
-          inputs
-          // {
-            inherit pkgs system;
-            mac-app-util = inputs.mac-app-util;
-          }
+  outputs =
+    inputs:
+    let
+      forAllSystems =
+        f:
+        inputs.nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ] (
+          system: f inputs.nixpkgs.legacyPackages.${system}
         );
-      };
-
-    devShells =
-      (inputs.codex.lib.eachSystem { inherit inputs; } (
-        { pkgs, ... }:
+    in
+    {
+      nixosConfigurations =
+        let
+          system = "x86_64-linux";
+          pkgs = import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            overlays = [
+              (import ./context)
+              inputs.llm-agents.overlays.shared-nixpkgs
+            ];
+          };
+        in
         {
-          devShells.default = pkgs.mkShell { buildInputs = [ pkgs.just ]; };
-        }
-      )).devShells;
+          heitor = import ./heitor (inputs // { inherit pkgs system; });
+          hawkwood = import ./hawkwood inputs;
+        };
 
-    formatter =
-      (inputs.codex.lib.eachSystem { inherit inputs; } (
-        { pkgs, ... }:
+      darwinConfigurations =
+        let
+          system = "aarch64-darwin";
+          pkgs = import inputs.nixpkgs {
+            inherit system;
+            config.allowUnfree = true;
+            overlays = [
+              (import ./context)
+              inputs.llm-agents.overlays.shared-nixpkgs
+            ];
+          };
+        in
         {
-          formatter = pkgs.nixfmt;
-        }
-      )).formatter;
-  };
+          GTPC26001 = import ./miguel (
+            inputs
+            // {
+              inherit pkgs system;
+              mac-app-util = inputs.mac-app-util;
+            }
+          );
+        };
+
+      devShells = forAllSystems (pkgs: {
+        default = pkgs.mkShell { buildInputs = [ pkgs.just ]; };
+      });
+
+      formatter = forAllSystems (pkgs: pkgs.nixfmt);
+    };
 }

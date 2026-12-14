@@ -14,8 +14,8 @@ in
     ../haskell
     ../home-manager
     ../direnv
+    ../git/gh.nix
     ../git
-    ../git/company.nix
 
     (import ../zsh {
       inherit pkgs;

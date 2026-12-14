@@ -4,12 +4,16 @@ let
   inherit (pkgs) gctx;
   contents = {
     user.name = gctx.me.realName;
-    user.email = gctx.me.companyEmail;
+    user.email = "jiyu.zhou@herp.co.jp";
     commit.gpgsign = false;
   };
 in
 {
   programs.git = {
+    settings.credential = {
+      "https://github.com/herp-inc-hq".username = "carassius_herpinc";
+      "https://github.com/carassius_herpinc".username = "carassius_herpinc";
+    };
     includes = [
       {
         condition = "gitdir:~/work/github.com/herp-inc-hq/";
