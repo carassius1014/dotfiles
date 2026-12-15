@@ -36,6 +36,8 @@
 
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    shisho.url = "github:carassius1014/shisho?ref=master";
+
     nix-doom-emacs-unstraightened = {
       url = "github:marienz/nix-doom-emacs-unstraightened";
       inputs.nixpkgs.follows = "nixpkgs";

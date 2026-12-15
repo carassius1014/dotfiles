@@ -6,6 +6,7 @@
   nixpkgs,
   nur,
   pkgs,
+  shisho,
   system,
   ...
 }:
@@ -21,6 +22,8 @@ nixpkgs.lib.nixosSystem {
     ./configuration.nix
 
     nur.modules.nixos.default
+
+    shisho.nixosModules.default
 
     home-manager.nixosModules.home-manager
     {

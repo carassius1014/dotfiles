@@ -14,6 +14,7 @@
     ./configuration/i18n.nix
     ./configuration/ld.nix
     ./configuration/network.nix
+    ./configuration/shisho.nix
     ./configuration/packages.nix
     ./configuration/ssh.nix
     ./configuration/steam.nix
