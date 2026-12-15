@@ -39,4 +39,9 @@ in
 
     stateVersion = "22.05";
   };
+
+  xdg.userDirs = {
+    enable = true;
+    setSessionVariables = false;
+  };
 }
