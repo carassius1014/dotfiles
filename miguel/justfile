@@ -1,5 +1,8 @@
 set working-directory := '..'
 
+bump-up:
+    nix flake update darwin nixpkgs-darwin nix-homebrew homebrew-cask codex
+
 rebuild:
     darwin-rebuild switch --flake .#GTPC26001
     rm -f ./result

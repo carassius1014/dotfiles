@@ -1,5 +1,8 @@
 set working-directory := '..'
 
+bump-up:
+    nix flake update nur nix-colors shisho
+
 rebuild:
     NIXPKGS_ALLOW_UNFREE=1 nixos-rebuild switch --sudo --impure --flake .#heitor
 
